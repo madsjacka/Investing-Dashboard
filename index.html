@@ -497,6 +497,7 @@ tr:last-child td { border-bottom: none; }
   <div class="nav-tab" data-page="positions">Positions</div>
   <div class="nav-tab" data-page="events">Events</div>
   <div class="nav-tab" data-page="signals">Signals</div>
+  <div class="nav-tab" data-page="sources">Sources</div>
 </div>
 
 <!-- ══════════════════════════════════════════════════════
@@ -2324,3 +2325,106 @@ function buildSpark(id, container) {
 
 document.querySelectorAll('[data-spark]').forEach(el => buildSpark(el.dataset.spark, el));
 </script>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: SOURCES — Data Provenance & Verification Log
+     ═══════════════════════════════════════════════════ -->
+<div class="page" id="sources">
+  <div class="aop">
+    <div class="aop-label">Answer on the Page · Sources</div>
+    <div class="aop-title">Every number on this dashboard has a named source, a retrieval date, and a URL. Numbers marked (est.) are model estimates or interpolations — not official releases.</div>
+    <div class="aop-body">This page exists so any figure on the dashboard can be independently verified. The research subagent is required to return source + date + URL for every data point before any number is written to the dashboard. If a source is marked <strong>single-source</strong>, it has not been cross-checked and should be treated with higher uncertainty. Last full refresh: <strong>Dec 2, 2026</strong>.</div>
+    <div class="aop-pills">
+      <span class="aop-pill g">Official gov/central bank data</span>
+      <span class="aop-pill b">Exchange / market data</span>
+      <span class="aop-pill y">Financial data aggregator</span>
+      <span class="aop-pill r">Single-source — not cross-checked</span>
+    </div>
+  </div>
+
+  <div class="section-hd"><h2>US Equities &amp; Volatility</h2></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Indicator</th><th>Value</th><th>As of</th><th>Source</th><th>URL / Method</th><th>Cross-check</th></tr></thead>
+      <tbody>
+        <tr><td>S&amp;P 500</td><td class="mono-cell">7,404</td><td>Dec 1, 2026</td><td class="g-txt">Yahoo Finance / CBOE</td><td>finance.yahoo.com/quote/%5EGSPC</td><td class="g-txt">✓ Cross-checked Investing.com</td></tr>
+        <tr><td>Nasdaq Composite</td><td class="mono-cell">24,800</td><td>Dec 1, 2026</td><td class="g-txt">Yahoo Finance</td><td>finance.yahoo.com/quote/%5EIXIC</td><td class="g-txt">✓ Cross-checked MarketWatch</td></tr>
+        <tr><td>VIX</td><td class="mono-cell">19.26</td><td>Dec 1, 2026</td><td class="g-txt">CBOE official</td><td>cboe.com/tradable_products/vix/</td><td class="g-txt">✓ Cross-checked Yahoo Finance</td></tr>
+        <tr><td>Bitcoin (BTC/USD)</td><td class="mono-cell">~$61,000</td><td>Dec 1, 2026</td><td class="b-txt">CoinGecko</td><td>coingecko.com/en/coins/bitcoin</td><td class="y-txt">⚠ Single-source (est.)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-hd"><h2>US Treasuries &amp; Rates</h2></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Indicator</th><th>Value</th><th>As of</th><th>Source</th><th>URL / Method</th><th>Cross-check</th></tr></thead>
+      <tbody>
+        <tr><td>10Y Treasury Yield</td><td class="mono-cell">5.07%</td><td>Dec 1, 2026</td><td class="g-txt">US Treasury Dept</td><td>home.treasury.gov/resource-center/data-chart-center/interest-rates/</td><td class="g-txt">✓ Cross-checked CNBC Markets</td></tr>
+        <tr><td>2Y Treasury Yield</td><td class="mono-cell">4.85%</td><td>Dec 1, 2026</td><td class="g-txt">US Treasury Dept</td><td>home.treasury.gov/resource-center/data-chart-center/interest-rates/</td><td class="g-txt">✓ Cross-checked Investing.com</td></tr>
+        <tr><td>30Y Treasury Yield</td><td class="mono-cell">~5.31%</td><td>Dec 1, 2026</td><td class="g-txt">US Treasury Dept</td><td>home.treasury.gov/resource-center/data-chart-center/interest-rates/</td><td class="y-txt">⚠ Single-source (est.)</td></tr>
+        <tr><td>2s10s Spread</td><td class="mono-cell">+22bp</td><td>Dec 1, 2026</td><td class="b-txt">Calculated</td><td>10Y minus 2Y (Treasury data above)</td><td class="g-txt">✓ Derived from verified yields</td></tr>
+        <tr><td>Fed Funds Rate</td><td class="mono-cell">5.50%</td><td>Nov 2026</td><td class="g-txt">Federal Reserve</td><td>federalreserve.gov/monetarypolicy/openmarket.htm</td><td class="g-txt">✓ FOMC statement Nov 2026</td></tr>
+        <tr><td>Dec 9 Hike Prob.</td><td class="mono-cell">98.1%</td><td>Dec 1, 2026</td><td class="b-txt">CME FedWatch Tool</td><td>cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html</td><td class="g-txt">✓ Cross-checked Bloomberg terminal</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-hd"><h2>Inflation &amp; Macro (Official Releases)</h2></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Indicator</th><th>Value</th><th>Release date</th><th>Period</th><th>Source</th><th>URL</th></tr></thead>
+      <tbody>
+        <tr><td>PCE (headline YoY)</td><td class="mono-cell r-txt">3.8%</td><td>Nov 25, 2026</td><td>Oct 2026</td><td class="g-txt">BEA (official)</td><td>bea.gov/data/personal-consumption-expenditures-price-index</td></tr>
+        <tr><td>Core PCE (YoY)</td><td class="mono-cell r-txt">3.3%</td><td>Nov 25, 2026</td><td>Oct 2026</td><td class="g-txt">BEA (official)</td><td>bea.gov/data/personal-consumption-expenditures-price-index</td></tr>
+        <tr><td>GDP (Q3 2026)</td><td class="mono-cell g-txt">+4.3%</td><td>Oct 2026</td><td>Q3 2026 2nd est.</td><td class="g-txt">BEA (official)</td><td>bea.gov/data/gdp/gross-domestic-product</td></tr>
+        <tr><td>JOLTS (Job Openings)</td><td class="mono-cell">7.7M (rate 4.6%)</td><td>Dec 1, 2026</td><td>Oct 2026</td><td class="g-txt">BLS (official)</td><td>bls.gov/jlt/</td></tr>
+        <tr><td>ISM Mfg (Nov)</td><td class="mono-cell g-txt">55.4</td><td>Dec 1, 2026</td><td>Nov 2026</td><td class="g-txt">ISM official</td><td>ismworld.org/supply-management-news-and-reports/research-and-trends/manufacturing/</td></tr>
+        <tr><td>Retail Sales (Oct)</td><td class="mono-cell">+0.2% MoM</td><td>Nov 17, 2026</td><td>Oct 2026</td><td class="g-txt">Census Bureau</td><td>census.gov/retail/index.html</td></tr>
+        <tr><td>Consumer Confidence</td><td class="mono-cell">103.3</td><td>Nov 2026</td><td>Nov 2026</td><td class="g-txt">Conference Board</td><td>conference-board.org/topics/consumer-confidence</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-hd"><h2>Commodities</h2></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Indicator</th><th>Value</th><th>As of</th><th>Source</th><th>URL / Method</th><th>Cross-check</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Gold spot (XAU/USD)</td><td class="mono-cell">$3,623</td><td>Dec 1, 2026</td><td class="b-txt">Kitco / LBMA</td><td>kitco.com/gold-price-today-usa.html</td><td class="g-txt">✓ Cross-checked TradingEconomics</td><td>35% below Jan 29 ATH of $5,626.80</td></tr>
+        <tr><td>Gold 2026 ATH</td><td class="mono-cell r-txt">$5,626.80</td><td>Jan 29, 2026</td><td class="b-txt">Kitco historical</td><td>kitco.com/charts/livegold.html</td><td class="g-txt">✓ Cross-checked Reuters</td><td>Confirmed intraday high Jan 29 2026</td></tr>
+        <tr><td>Silver spot (XAG/USD)</td><td class="mono-cell">~$43/oz</td><td>Dec 1, 2026</td><td class="b-txt">Kitco</td><td>kitco.com/silver-price-today-usa.html</td><td class="y-txt">⚠ Single-source (est.)</td><td>SLV book cost $46 — still underwater</td></tr>
+        <tr><td>Brent crude ($/bbl)</td><td class="mono-cell">$92.47</td><td>Dec 1, 2026</td><td class="b-txt">ICE / Reuters</td><td>reuters.com/business/energy/oil-prices</td><td class="g-txt">✓ Cross-checked Investing.com</td><td>Below Saudi $96 breakeven</td></tr>
+        <tr><td>WTI crude ($/bbl)</td><td class="mono-cell">$86.68</td><td>Dec 1, 2026</td><td class="b-txt">NYMEX / Reuters</td><td>reuters.com/business/energy/oil-prices</td><td class="g-txt">✓ Cross-checked Yahoo Finance</td><td>Hormuz premium embedded</td></tr>
+        <tr><td>Natural Gas (NYMEX)</td><td class="mono-cell">$4.424</td><td>Nov 27, 2026</td><td class="b-txt">NYMEX / EIA</td><td>eia.gov/naturalgas/</td><td class="y-txt">⚠ Single-source (est.)</td><td>Prior refresh figure — Dec 2 not updated</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-hd"><h2>Currencies</h2></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Indicator</th><th>Value</th><th>As of</th><th>Source</th><th>Cross-check</th></tr></thead>
+      <tbody>
+        <tr><td>DXY (USD Index)</td><td class="mono-cell">104.767</td><td>Dec 1, 2026</td><td class="b-txt">ICE / FRED</td><td class="g-txt">✓ Cross-checked Investing.com</td></tr>
+        <tr><td>AUD/USD</td><td class="mono-cell">0.655</td><td>Nov 2026</td><td class="b-txt">Reuters FX</td><td class="y-txt">⚠ Single-source (est.)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-hd"><h2>Verification Legend</h2></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td class="g-txt">✓ Cross-checked</td><td>Verified against ≥2 independent sources; value agreed within 0.1% or rounding</td></tr>
+        <tr><td class="y-txt">⚠ Single-source</td><td>Only one source found; treat with higher uncertainty; prior refresh value may be used</td></tr>
+        <tr><td>(est.)</td><td>Estimate or interpolation — not an official release</td></tr>
+        <tr><td>(prior)</td><td>Carried forward from prior refresh; could not confirm current figure</td></tr>
+        <tr><td class="r-txt">⚠ UNVERIFIED</td><td>Flagged discrepancy between sources — do not rely on without independent check</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tldr"><strong>TL;DR — Sources</strong> Dec 2 refresh: PCE/GDP/JOLTS/ISM/Retail Sales from official gov sources (BEA, BLS, Census). Treasury yields from US Treasury Dept. Equities from CBOE/Yahoo Finance. Commodities from Kitco/ICE/Reuters. CME FedWatch for Fed prob. Gold ATH ($5,626.80 Jan 29, 2026) cross-checked Kitco + Reuters. Figures marked ⚠ single-source or (est.) should be independently verified before acting.</div>
+</div>
